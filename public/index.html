@@ -924,6 +924,21 @@
     @media (min-width: 901px) { .nav-links { gap: 0; } .nav-links a { white-space: nowrap; padding: 10px 11px; } .brand-name { white-space: nowrap; } }
     @media (min-width: 901px) and (max-width: 1180px) { .brand-sub { display: none; } }
 
+    /* 올해의 표어 배너 */
+    .motto { position: relative; overflow: hidden; background: #193127; color: #fff; }
+    .motto-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .motto .container { position: relative; min-height: 264px; display: flex; flex-direction: column; justify-content: center; padding-top: 36px; padding-bottom: 36px; }
+    .motto-year { font-size: 1.1rem; font-weight: 600; color: #F3CF8E; margin: 0 0 8px; }
+    .motto-text { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4.3vw, 3.3rem); line-height: 1.35; margin: 0; word-break: keep-all; }
+    .motto-text span { display: inline-block; }
+    .motto-m { display: none; }
+    @media (max-width: 760px) {
+      .motto .container { min-height: 330px; justify-content: flex-start; padding-top: 32px; }
+      .motto-text { font-size: clamp(1.9rem, 9.4vw, 2.6rem); }
+      .motto-w { display: none; }
+      .motto-m { display: block; }
+    }
+
     /* 오늘의 큐티 */
     .qt-today { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: center; }
     .qt-date { color: var(--color-accent); font-weight: 600; }
@@ -1026,6 +1041,26 @@
   </header>
 
   <main id="main-content">
+    <!-- 올해의 표어: 해마다 연도와 문구만 바꾸면 됩니다 -->
+    <section class="motto" aria-label="2027년 교회 표어">
+        <svg class="motto-art motto-w" viewBox="0 0 1600 264" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="translate(160)">
+          <circle cx="1200" cy="176" r="134" fill="#2B5041"/><circle cx="1200" cy="176" r="96" fill="#7A6233"/><circle cx="1200" cy="176" r="64" fill="#F0B45C"/>
+          <path fill="#3B6A56" d="M640 264C800 214 930 196 1060 186S1330 160 1600 138V264z"/>
+          <path fill="#234236" d="M560 264C780 238 980 222 1180 206S1450 196 1600 178V264z"/>
+          <path fill="#F3CF8E" d="M1000 264C1100 250 1250 244 1240 230S1160 214 1196 205L1204 204.500C1186 214 1290 218 1290 234S1180 254 1130 264z"/>
+        </g></svg>
+        <svg class="motto-art motto-m" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle cx="270" cy="252" r="80" fill="#2B5041"/><circle cx="270" cy="252" r="58" fill="#7A6233"/><circle cx="270" cy="252" r="40" fill="#F0B45C"/>
+          <path fill="#3B6A56" d="M-200 290C-40 262 120 262 230 258S480 226 600 220V330H-200z"/>
+          <path fill="#234236" d="M-200 312C-20 292 160 284 266 276S480 262 600 252V330H-200z"/>
+          <path fill="#F3CF8E" d="M130 330C190 316 300 312 292 300S238 284 264 276L270 275.500C256 284 330 288 332 302S240 318 212 330z"/>
+        </svg>
+      <div class="container">
+        <p class="motto-year">2027년 교회 표어</p>
+        <p class="motto-text"><span>기도로</span> <span>새 일을 경험하자</span></p>
+      </div>
+    </section>
+
     <!-- 히어로 영역 -->
     <section class="hero">
       <div class="container hero-grid">
