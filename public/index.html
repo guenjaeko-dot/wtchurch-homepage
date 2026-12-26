@@ -925,10 +925,10 @@
     @media (min-width: 901px) and (max-width: 1180px) { .brand-sub { display: none; } }
 
     /* 올해의 표어 배너 */
-    .motto { position: relative; overflow: hidden; background: #193127; color: #fff; }
+    .motto { position: relative; overflow: hidden; background: linear-gradient(#FBE3BC, #FFF6E4 75%); color: #4A2A14; }
     .motto-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .motto .container { position: relative; min-height: 264px; display: flex; flex-direction: column; justify-content: center; padding-top: 36px; padding-bottom: 36px; }
-    .motto-year { font-size: 1.1rem; font-weight: 600; color: #F3CF8E; margin: 0 0 8px; }
+    .motto-year { font-size: 1.1rem; font-weight: 600; color: #8A430C; margin: 0 0 8px; }
     .motto-text { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4.3vw, 3.3rem); line-height: 1.35; margin: 0; word-break: keep-all; }
     .motto-text span { display: inline-block; }
     .motto-m { display: none; }
@@ -1043,17 +1043,23 @@
   <main id="main-content">
     <!-- 올해의 표어: 해마다 연도와 문구만 바꾸면 됩니다 -->
     <section class="motto" aria-label="2027년 교회 표어">
-        <svg class="motto-art motto-w" viewBox="0 0 1600 264" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="translate(160)">
-          <circle cx="1200" cy="176" r="134" fill="#2B5041"/><circle cx="1200" cy="176" r="96" fill="#7A6233"/><circle cx="1200" cy="176" r="64" fill="#F0B45C"/>
-          <path fill="#3B6A56" d="M640 264C800 214 930 196 1060 186S1330 160 1600 138V264z"/>
-          <path fill="#234236" d="M560 264C780 238 980 222 1180 206S1450 196 1600 178V264z"/>
-          <path fill="#F3CF8E" d="M1000 264C1100 250 1250 244 1240 230S1160 214 1196 205L1204 204.500C1186 214 1290 218 1290 234S1180 254 1130 264z"/>
-        </g></svg>
+        <svg class="motto-art motto-w" viewBox="0 0 1600 264" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+          <defs><linearGradient id="motto-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC4C6"/><stop offset="1" stop-color="#2A8996"/></linearGradient></defs>
+          <circle cx="1400" cy="112" r="56" fill="#F3A64E"/>
+          <path fill="#EDBE80" d="M520 264C780 220 1010 216 1180 178S1460 98 1600 118V264z"/>
+          <path fill="#DE9F5B" d="M700 264C900 232 1080 226 1220 194S1480 140 1600 156V264z"/>
+          <path fill="#C98142" d="M860 264C1000 240 1110 236 1200 236S1460 206 1600 214V264z"/>
+          <path fill="url(#motto-r1)" d="M1318 157C1268 172 1392 180 1376 198C1358 218 1150 226 1090 264H1330C1350 238 1470 222 1458 196C1448 174 1290 174 1332 155.500z"/>
+          <path transform="translate(1500 232) scale(0.36)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1530 240) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1040 250) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1425 252) scale(0.34)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/>
+        </svg>
         <svg class="motto-art motto-m" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle cx="270" cy="252" r="80" fill="#2B5041"/><circle cx="270" cy="252" r="58" fill="#7A6233"/><circle cx="270" cy="252" r="40" fill="#F0B45C"/>
-          <path fill="#3B6A56" d="M-200 290C-40 262 120 262 230 258S480 226 600 220V330H-200z"/>
-          <path fill="#234236" d="M-200 312C-20 292 160 284 266 276S480 262 600 252V330H-200z"/>
-          <path fill="#F3CF8E" d="M130 330C190 316 300 312 292 300S238 284 264 276L270 275.500C256 284 330 288 332 302S240 318 212 330z"/>
+          <defs><linearGradient id="motto-r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC4C6"/><stop offset="1" stop-color="#2A8996"/></linearGradient></defs>
+          <circle cx="292" cy="212" r="34" fill="#F3A64E"/>
+          <path fill="#EDBE80" d="M-200 236C-60 210 60 226 200 222S420 200 600 214V330H-200z"/>
+          <path fill="#DE9F5B" d="M-200 262C-40 238 100 256 240 246S460 238 600 248V330H-200z"/>
+          <path fill="#C98142" d="M-200 312C-60 276 60 280 160 296S460 280 600 288V330H-200z"/>
+          <path fill="url(#motto-r2)" d="M240 246C206 260 294 266 280 282C264 300 150 302 128 330H262C268 312 344 300 332 278C322 260 224 260 250 245z"/>
+          <path transform="translate(62 316) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(80 322) scale(0.24)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(318 318) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/>
         </svg>
       <div class="container">
         <p class="motto-year">2027년 교회 표어</p>
