@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBF1E6" />
+      <stop offset="100%" stop-color="#F2E2CE" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg2)" />
+  <circle cx="150" cy="120" r="65" fill="#FFFFFF" opacity="0.6" />
+  <g transform="translate(355, 155)" fill="none" stroke="#9E5818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 85 C45 85 10 60 10 32 C10 16 24 8 36 18 L45 28 L54 18 C66 8 80 16 80 32 C80 60 45 85 45 85 Z" />
+  </g>
+  <text x="400" y="330" text-anchor="middle" font-family="serif" font-size="32" font-weight="bold" fill="#7D4410">주일 예배와 친교</text>
+  <text x="400" y="372" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#5C4B3B">2번 사진(2.jpg)을 고르시면 이 자리에 보입니다</text>
+</svg>

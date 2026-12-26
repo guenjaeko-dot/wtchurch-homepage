@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>함께걷는교회 | 경기도 평택시 비전 5로 31, 303호 · 담임목사 고근재</title>
+  <meta name="description" content="혼자 걷기 버거운 인생길, 주님과 함께 서로와 함께 걷는 따뜻한 공동체. 경기도 평택시 비전 5로 31, 303호 함께걷는교회(담임목사 고근재)에 여러분을 초대합니다." />
+  <meta property="og:title" content="함께걷는교회 | 주님과 함께, 이웃과 함께 걷는 교회" />
+  <meta property="og:description" content="경기도 평택시 비전 5로 31, 303호 · 담임목사 고근재 · 처음 오시는 분도 편안한 따뜻한 예배 공동체" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wtchurch.vercel.app/" />
+  <link rel="canonical" href="https://wtchurch.vercel.app/" />
+
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR (OFL-1.1) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Design System Tokens (Powered by ui-ux-pro-max-skill guidelines)
+       Accessible & Warm Hospitality Palette (WCAG AA/AAA Contrast Verified)
+       ========================================================================== */
+    :root {
+      --color-bg: #FAF7F2;
+      --color-bg-alt: #F2ECE1;
+      --color-surface: #FFFFFF;
+      --color-primary: #234236;       /* 깊은 숲 초록 (신뢰·평안·동행) */
+      --color-primary-hover: #193127;
+      --color-primary-soft: #E6EFEA;
+      --color-accent: #9E5818;        /* 따뜻한 호박 금빛 (은혜·환대) */
+      --color-accent-hover: #7D4410;
+      --color-accent-soft: #FBF1E6;
+      --color-text: #1B2420;          /* 본문 진한 먹색 (대비 14:1 이상) */
+      --color-text-muted: #4A5852;    /* 보조 설명 텍스트 (대비 6.5:1 이상) */
+      --color-border: #DFD6C7;
+      --color-ring: #234236;
+      --shadow-sm: 0 2px 8px rgba(35, 66, 54, 0.06);
+      --shadow-md: 0 10px 30px rgba(35, 66, 54, 0.09);
+      --shadow-lg: 0 20px 45px rgba(35, 66, 54, 0.12);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    /* 접근성 건너뛰기 링크 */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      z-index: 1000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: 16px;
+      outline: 3px solid var(--color-accent);
+    }
+
+    /* 키보드 포커스 링 */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       상단 네비게이션 헤더
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--color-primary);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--color-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      min-height: 44px;
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.96rem;
+      border-radius: var(--radius-full);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+
+    .nav-cta {
+      background-color: var(--color-primary) !important;
+      color: #FFFFFF !important;
+      font-weight: 600 !important;
+      padding: 10px 20px !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--color-primary-hover) !important;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       히어로 섹션 (첫 화면)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 84px 0 76px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(158, 88, 24, 0.10), transparent 45%),
+        radial-gradient(circle at 12% 80%, rgba(35, 66, 54, 0.09), transparent 50%),
+        linear-gradient(180deg, #FAF7F2 0%, #F4EFE6 100%);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+      border: 1px solid rgba(158, 88, 24, 0.2);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      line-height: 1.32;
+      color: var(--color-text);
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title strong {
+      color: var(--color-primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-desc {
+      font-size: 1.12rem;
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 26px;
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(35, 66, 54, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-surface);
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-primary-soft);
+    }
+
+    .hero-info-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .info-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .info-pill-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-pill-label {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .info-pill-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    /* 히어로 우측 말씀 & 환영 카드 */
+    .hero-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--color-border);
+      position: relative;
+    }
+
+    .hero-card-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .verse-box {
+      background: var(--color-bg);
+      border-left: 4px solid var(--color-primary);
+      padding: 22px 20px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 22px;
+    }
+
+    .verse-text {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: var(--color-text);
+      margin-bottom: 10px;
+    }
+
+    .verse-ref {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .verse-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .btn-small {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-small:hover {
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+
+    .welcome-summary {
+      padding-top: 20px;
+      border-top: 1px dashed var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pastor-mini {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pastor-mini-role {
+      font-size: 0.84rem;
+      color: var(--color-text-muted);
+    }
+
+    .pastor-mini-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       공통 섹션 스타일
+       ========================================================================== */
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-alt {
+      background-color: var(--color-bg-alt);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      color: var(--color-text);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       섹션 1: 함께 걷는 세 걸음 (교회 핵심 가치)
+       ========================================================================== */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .value-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .value-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .value-step {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+
+    .value-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--color-text);
+      margin-bottom: 14px;
+    }
+
+    .value-desc {
+      color: var(--color-text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .value-verse {
+      font-size: 0.88rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ==========================================================================
+       섹션 2: 담임목사 인사말
+       ========================================================================== */
+    .pastor-box {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 0.38fr 0.62fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pastor-profile-card {
+      background: linear-gradient(145deg, var(--color-primary) 0%, #182F26 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .pastor-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .pastor-card-church {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .pastor-card-name {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .pastor-card-quote {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      opacity: 0.92;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .pastor-letter h3 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .pastor-letter p {
+      color: var(--color-text);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .pastor-signature {
+      margin-top: 24px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       섹션 3: 처음 오시는 분들을 위한 4가지 약속
+       ========================================================================== */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .promise-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      border: 1px solid var(--color-border);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .promise-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .promise-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 8px;
+    }
+
+    .promise-text {
+      font-size: 0.96rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       섹션 4: 예배 및 모임 안내
+       ========================================================================== */
+    .worship-wrapper {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .worship-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .worship-table th,
+    .worship-table td {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .worship-table th {
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .worship-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .worship-name {
+      font-weight: 700;
+      color: var(--color-text);
+      font-size: 1.05rem;
+    }
+
+    .worship-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .worship-note {
+      margin-top: 18px;
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       섹션 5: 오시는 길 & 기도제목 나눔
+       ========================================================================== */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .location-card,
+    .prayer-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 38px 34px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-heading {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-text);
+      margin-bottom: 12px;
+    }
+
+    .address-box {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin: 20px 0;
+    }
+
+    .address-main {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    .address-sub {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+
+    .direction-list {
+      list-style: none;
+      margin: 20px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .direction-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.96rem;
+      color: var(--color-text);
+    }
+
+    .map-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--color-text);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      color: var(--color-text);
+    }
+
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* 알림 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-weight: 600;
+      font-size: 0.95rem;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       푸터 (출처 명시 포함)
+       ========================================================================== */
+    .site-footer {
+      background: #182C24;
+      color: rgba(255, 255, 255, 0.86);
+      padding: 56px 0 40px;
+      font-size: 0.92rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-church-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .footer-meta p {
+      margin-bottom: 4px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .footer-bottom a {
+      color: #F3C892;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       모바일 반응형 (768px 이하)
+       ========================================================================== */
+    /* 메뉴가 일곱 개가 되어 한 줄에 들어가도록 간격을 줄입니다 */
+    @media (min-width: 901px) { .nav-links { gap: 0; } .nav-links a { white-space: nowrap; padding: 10px 11px; } .brand-name { white-space: nowrap; } }
+    @media (min-width: 901px) and (max-width: 1180px) { .brand-sub { display: none; } }
+
+    /* 오늘의 큐티 */
+    .qt-today { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: center; }
+    .qt-date { color: var(--color-accent); font-weight: 600; }
+    .qt-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; line-height: 1.4; color: var(--color-primary); margin: 4px 0; }
+    .qt-ref { font-weight: 600; }
+    .qt-sum { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.8; margin-bottom: 20px; }
+    .qt-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) { .qt-today { grid-template-columns: 1fr; } }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .values-grid,
+      .pastor-box,
+      .promise-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 52px 0;
+      }
+
+      .pastor-box {
+        padding: 32px 24px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--color-surface);
+        flex-direction: column;
+        padding: 16px 24px 24px;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li,
+      .nav-links a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-info-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .worship-table th,
+      .worship-table td {
+        padding: 14px 16px;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문으로 바로 건너뛰기</a>
+
+  <!-- 상단 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="함께걷는교회 홈으로">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M7 7h10" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">함께걷는교회</span>
+          <span class="brand-sub">Walking Together Church · 평택 비전동</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">교회 소개</a></li>
+        <li><a href="#pastor">담임목사 인사</a></li>
+        <li><a href="#newcomer">처음 오시는 분</a></li>
+        <li><a href="#worship">예배 안내</a></li>
+        <li><a href="qt/">매일 큐티</a></li>
+        <li><a href="#sketch">주일스케치</a></li>
+        <li><a href="#location" class="nav-cta">오시는 길 · 303호</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 히어로 영역 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span>평택 비전동 따뜻한 개척교회 · 함께걷는교회</span>
+          </div>
+
+          <h1 class="hero-title">
+            혼자 걷기 버거운 인생길,<br />
+            <strong>주님과 함께, 서로와 함께</strong> 걷습니다.
+          </h1>
+
+          <p class="hero-desc">
+            신앙생활을 처음 시작하시는 분도, 잠시 쉬었다가 다시 교회를 찾으시는 분도
+            부담 없이 와서 쉼과 말씀을 얻을 수 있는 따뜻한 집,
+            <strong>함께걷는교회</strong>에 여러분을 진심으로 초대합니다.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#location" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              오시는 길 안내 (비전 5로 31, 303호)
+            </a>
+            <a href="#newcomer" class="btn btn-secondary">
+              처음 오시는 분께 드리는 약속
+            </a>
+          </div>
+
+          <div class="hero-info-strip">
+            <div class="info-pill">
+              <div class="info-pill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <div>
+                <div class="info-pill-label">담임목사</div>
+                <div class="info-pill-value">고근재</div>
+              </div>
+            </div>
+
+            <div class="info-pill">
+              <div class="info-pill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <div class="info-pill-label">교회전화</div>
+                <div class="info-pill-value"><a href="tel:031-8029-7979" style="color:inherit; text-decoration:none;">031-8029-7979</a></div>
+              </div>
+            </div>
+
+            <div class="info-pill">
+              <div class="info-pill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <div class="info-pill-label">주일 낮 예배</div>
+                <div class="info-pill-value">매주 주일 오전 10:50</div>
+              </div>
+            </div>
+
+            <div class="info-pill">
+              <div class="info-pill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="info-pill-label">예배 처소</div>
+                <div class="info-pill-value">평택시 비전 5로 31, 303호</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 말씀 카드 -->
+        <aside class="hero-card" aria-label="오늘의 동행 말씀">
+          <span class="hero-card-tag">Today's Promise · 동행의 말씀</span>
+          <div class="verse-box" id="verseBox" aria-live="polite">
+            <p class="verse-text" id="verseText">
+              "사람아 주께서 선한 것이 무엇임을 네게 보이셨나니 여호와께서 네게 구하시는 것은 오직 정의를 행하며 인자를 사랑하며 겸손하게 네 하나님과 함께 행하는 것이 아니냐"
+            </p>
+            <p class="verse-ref" id="verseRef">미가 6장 8절</p>
+          </div>
+
+          <div class="verse-controls">
+            <button type="button" class="btn-small" id="nextVerseBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+              다른 말씀 보기
+            </button>
+            <button type="button" class="btn-small" id="copyVerseBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              말씀 복사하기
+            </button>
+          </div>
+
+          <div class="welcome-summary" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="pastor-mini" style="background:var(--color-bg); padding:12px 14px; border-radius:10px; border:1px solid var(--color-border);">
+              <span class="pastor-mini-role">담임목사</span>
+              <span class="pastor-mini-name">고근재</span>
+            </div>
+            <div class="pastor-mini" style="background:var(--color-bg); padding:12px 14px; border-radius:10px; border:1px solid var(--color-border);">
+              <span class="pastor-mini-role">교회전화</span>
+              <span class="pastor-mini-name" style="font-family:var(--font-sans); font-size:1.05rem;"><a href="tel:031-8029-7979" style="color:var(--color-primary); text-decoration:none;">031-8029-7979</a></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 오늘의 큐티 (qt/home.js 가 매일 본문을 바꿉니다) -->
+    <section class="section section-alt" id="qt" style="padding:56px 0;">
+      <div class="container">
+        <div id="qt-today" class="qt-today">
+          <div>
+            <h2 class="section-title" style="margin-bottom:14px;">오늘의 큐티</h2>
+            <p class="qt-date">2027년 매일 아침, 말씀과 함께 걷습니다</p>
+            <p class="qt-title">함께걷는 큐티</p>
+            <p class="qt-ref" hidden></p>
+          </div>
+          <div>
+            <p class="qt-sum">말씀의 배경과 해설을 읽고, 묵상하고, 기도합니다.</p>
+            <div class="qt-links"><a class="btn btn-primary qt-go" href="qt/">매일 큐티 열기</a><a class="btn btn-secondary" href="qt/#calendar">365일 본문 보기</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 1: 함께 걷는 세 걸음 -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">OUR VISION · 교회 소개</span>
+          <h2 class="section-title">함께걷는교회가 소중히 여기는 세 걸음</h2>
+          <p class="section-subtitle">
+            빠르게 앞서가는 것보다 바른 방향으로 끝까지 함께 걷는 것을 더 귀하게 여깁니다.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+              </svg>
+            </div>
+            <div class="value-step">첫째 걸음 · 하나님과 동행</div>
+            <h3 class="value-title">은혜와 진리가 살아 있는 예배</h3>
+            <p class="value-desc">
+              화려한 겉모습보다 하나님 앞에 진실한 마음으로 나아가는 예배를 드립니다.
+              삶의 현장에서 지친 영혼이 말씀으로 새 힘을 얻는 시간입니다.
+            </p>
+            <div class="value-verse">"하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라" (요한복음 4:24)</div>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div class="value-step">둘째 걸음 · 성도와 동행</div>
+            <h3 class="value-title">기쁨과 눈물을 나누는 가족</h3>
+            <p class="value-desc">
+              군중 속의 외로움이 없는 따뜻한 공동체입니다.
+              한 사람 한 사람의 이름을 부르며 함께 울고 함께 웃는 믿음의 식구가 됩니다.
+            </p>
+            <div class="value-verse">"즐거워하는 자들과 함께 즐거워하고 우는 자들과 함께 울라" (로마서 12:15)</div>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+            </div>
+            <div class="value-step">셋째 걸음 · 이웃과 동행</div>
+            <h3 class="value-title">평택 지역을 섬기는 따뜻한 이웃</h3>
+            <p class="value-desc">
+              교회 문턱을 낮추고 우리가 서 있는 평택 비전동의 이웃들과 아픔을 나누며,
+              다음세대와 가정을 사랑으로 세워가는 징검다리가 됩니다.
+            </p>
+            <div class="value-verse">"네 이웃을 네 자신 같이 사랑하라 하셨으니" (마태복음 22:39)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 담임목사 인사말 -->
+    <section class="section section-alt" id="pastor">
+      <div class="container">
+        <div class="pastor-box">
+          <div class="pastor-profile-card">
+            <div class="pastor-avatar" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8">
+                <path d="M12 2v20M7 7h10" />
+              </svg>
+            </div>
+            <div class="pastor-card-church">함께걷는교회 담임목사</div>
+            <div class="pastor-card-name">고 근 재</div>
+            <p class="pastor-card-quote">
+              "한 영혼을 천하보다 귀하게 여기시는 주님의 마음으로, 여러분의 걸음 옆에서 늘 함께 기도하며 걷겠습니다."
+            </p>
+          </div>
+
+          <div class="pastor-letter">
+            <span class="section-eyebrow">PASTOR'S MESSAGE · 환영 인사</span>
+            <h3>"찾아와 주셔서 고맙습니다.<br />당신의 걸음을 주님께서 기다리고 계셨습니다."</h3>
+            <p>
+              사랑하는 성도 여러분, 그리고 함께걷는교회를 찾아주신 이웃 여러분 반갑습니다.
+              평택 비전동에 주님의 몸 된 <strong>함께걷는교회</strong>를 세우게 하신 하나님께 감사드립니다.
+            </p>
+            <p>
+              살다 보면 혼자 짐을 지고 걷기에 너무 벅차고 외로운 순간들이 찾아옵니다.
+              그때 우리 주님께서는 엠마오로 내려가던 두 제자 곁에 조용히 다가와 함께 걸어주셨던 것처럼(누가복음 24:15),
+              오늘도 우리의 일상 한가운데로 찾아오셔서 함께 걷자고 손을 내미십니다.
+            </p>
+            <p>
+              함께걷는교회는 크고 화려한 건물을 자랑하는 교회가 아니라,
+              말씀의 위로가 있고 성도 간의 진실한 돌봄이 살아 있는 따뜻한 안식처가 되기를 소망합니다.
+              언제든 편안한 마음으로 303호 문을 두드려 주십시오. 따뜻한 차 한 잔과 기도로 맞이하겠습니다.
+            </p>
+            <div class="pastor-signature">함께걷는교회 담임목사 고 근 재 드림</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 처음 오시는 분들을 위한 4가지 약속 -->
+    <section class="section" id="newcomer">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">WELCOME NEWCOMERS · 새가족 안내</span>
+          <h2 class="section-title">처음 방문하시는 분께 드리는 네 가지 약속</h2>
+          <p class="section-subtitle">
+            개척교회를 처음 찾으실 때 느끼실 수 있는 어색함과 부담을 덜어드리기 위해 약속드립니다.
+          </p>
+        </div>
+
+        <div class="promise-grid">
+          <div class="promise-card">
+            <div class="promise-num">01</div>
+            <div>
+              <h3 class="promise-title">조용히 예배만 드리고 가셔도 괜찮습니다</h3>
+              <p class="promise-text">
+                처음 오신 분께 무리하게 앞으로 나와 인사하게 하거나 부담스러운 질문을 드리지 않습니다.
+                마음이 편안해지실 때까지 조용히 말씀과 찬양에 머무르실 수 있도록 배려합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="promise-card">
+            <div class="promise-num">02</div>
+            <div>
+              <h3 class="promise-title">누구나 이해할 수 있는 쉬운 말로 설교합니다</h3>
+              <p class="promise-text">
+                성경이 낯선 초신자분들도, 오랜만에 교회에 다시 나오신 분들도
+                오늘 내 삶에 주시는 하나님의 말씀으로 깊이 공감할 수 있도록 쉽게 풀어 전합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="promise-card">
+            <div class="promise-num">03</div>
+            <div>
+              <h3 class="promise-title">어린아이와 온 가족이 함께 예배드립니다</h3>
+              <p class="promise-text">
+                아이들의 작은 소리 때문에 눈치 보지 않으셔도 됩니다.
+                함께걷는교회는 아이부터 어르신까지 모든 세대가 한 가족으로 어우러지는 따뜻함을 기뻐합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="promise-card">
+            <div class="promise-num">04</div>
+            <div>
+              <h3 class="promise-title">한 분 한 분의 삶을 놓고 끝까지 기도합니다</h3>
+              <p class="promise-text">
+                작은 공동체이기에 가능한 가장 큰 축복은 세심한 목양입니다.
+                담임목사가 성도 한 분 한 분의 가정과 일터, 아픔과 기도의 제목을 매일 품고 기도합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 예배 및 모임 시간 안내 -->
+    <section class="section section-alt" id="worship">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">WORSHIP SCHEDULE · 예배 안내</span>
+          <h2 class="section-title">예배 및 모임 시간 안내</h2>
+          <p class="section-subtitle">
+            모든 예배는 경기도 평택시 비전 5로 31, 303호 본당에서 드려집니다.
+          </p>
+        </div>
+
+        <div class="worship-wrapper">
+          <table class="worship-table">
+            <thead>
+              <tr>
+                <th scope="col">예배 · 모임명</th>
+                <th scope="col">요일 및 시간</th>
+                <th scope="col">장소 및 안내</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="worship-name">주일 낮 예배</span>
+                  <span class="worship-badge" style="margin-left:8px;">온가족 연합</span>
+                </td>
+                <td><strong>매주 주일 오전 10:50</strong></td>
+                <td>303호 본당 (예배 후 따뜻한 애찬과 교제)</td>
+              </tr>
+              <tr>
+                <td><span class="worship-name">주일 소그룹 나눔</span></td>
+                <td><strong>매주 주일 오후 1:00</strong></td>
+                <td>303호 교제실 (말씀과 삶을 나누는 따뜻한 모임)</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="worship-name">주중 예배 (삶의 예배)</span>
+                  <span class="worship-badge" style="margin-left:8px; background:var(--color-primary-soft); color:var(--color-primary);">일상 동행</span>
+                </td>
+                <td><strong>주중 상시 · 각자의 삶의 자리</strong></td>
+                <td>가정과 일터, 각자의 삶의 자리에서 말씀과 기도로 주님과 함께 걷는 예배</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="worship-note">
+          * 예배 시간이 변동되거나 특별 집회가 있을 때는 교회 안내를 통해 미리 알려 드립니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 섹션 4-2: 주일스케치 (함께 걷는 풍경 사진첩) -->
+    <section class="section" id="sketch" style="border-bottom:1px solid var(--color-border);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">SUNDAY SKETCH · 주일스케치</span>
+          <h2 class="section-title">함께 걷는 풍경 · 주일스케치</h2>
+          <p class="section-subtitle">
+            말씀과 기도로 함께 웃고 함께 걷는 우리 교회의 따뜻한 일상입니다.
+          </p>
+        </div>
+
+        <div class="promise-grid" id="sketchGallery">
+          <!-- 사진 1: 예배당 풍경 -->
+          <article class="value-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
+            <div style="position:relative; width:100%; aspect-ratio:16/10; background:var(--color-bg-alt); overflow:hidden;">
+              <img
+                id="sketchImg1"
+                src="주일스케치/1.jpg"
+                data-base="주일스케치/1"
+                data-step="0"
+                onerror="handleSketchImgError(this)"
+                alt="예배당 풍경"
+                style="width:100%; height:100%; object-fit:cover; display:block;"
+              />
+            </div>
+            <div style="padding:22px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div class="value-step" style="margin-bottom:2px;">주일스케치 01</div>
+                <h3 style="font-family:var(--font-serif); font-size:1.22rem; color:var(--color-text);">예배당 풍경</h3>
+              </div>
+              <label class="btn-small" style="cursor:pointer; flex-shrink:0;">
+                <input type="file" accept="image/*" style="display:none;" onchange="previewLocalPhoto(event, 'sketchImg1')" />
+                사진 미리보기
+              </label>
+            </div>
+          </article>
+
+          <!-- 사진 2: 주일 예배와 친교 -->
+          <article class="value-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
+            <div style="position:relative; width:100%; aspect-ratio:16/10; background:var(--color-bg-alt); overflow:hidden;">
+              <img
+                id="sketchImg2"
+                src="주일스케치/2.jpg"
+                data-base="주일스케치/2"
+                data-step="0"
+                onerror="handleSketchImgError(this)"
+                alt="주일 예배와 친교"
+                style="width:100%; height:100%; object-fit:cover; display:block;"
+              />
+            </div>
+            <div style="padding:22px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div class="value-step" style="margin-bottom:2px;">주일스케치 02</div>
+                <h3 style="font-family:var(--font-serif); font-size:1.22rem; color:var(--color-text);">주일 예배와 친교</h3>
+              </div>
+              <label class="btn-small" style="cursor:pointer; flex-shrink:0;">
+                <input type="file" accept="image/*" style="display:none;" onchange="previewLocalPhoto(event, 'sketchImg2')" />
+                사진 미리보기
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <p class="worship-note" style="margin-top:22px;">
+          * [주일스케치] 폴더에 1.jpg(예배당 풍경)와 2.jpg(주일 예배와 친교) 사진을 넣으시면 홈페이지에 자동으로 반영됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 섹션 5: 오시는 길 & 기도제목 나눔 -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">LOCATION &amp; DIRECTIONS · 오시는 길</span>
+          <h2 class="section-title">함께걷는교회 찾아오시는 길</h2>
+          <p class="section-subtitle">
+            평택 소사벌 중심상가(배다리생태공원 서문 인근) 희성프라자 3층 303호에 문이 열려 있습니다.
+          </p>
+        </div>
+
+        <!-- 상단: 실시간 지도 미리보기 및 네이버·카카오맵 원클릭 길찾기 배너 -->
+        <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md); margin-bottom:32px;">
+          <div style="position:relative; width:100%; height:340px; background:#E8E4DC;">
+            <iframe
+              title="함께걷는교회 위치 지도 (경기도 평택시 비전 5로 31)"
+              width="100%"
+              height="340"
+              style="border:0; display:block;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=127.1085%2C36.9985%2C127.1215%2C37.0055&amp;layer=mapnik&amp;marker=37.001964%2C127.115090">
+            </iframe>
+          </div>
+          <div style="padding:24px 30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; background:var(--color-primary-soft); border-top:1px solid var(--color-border);">
+            <div>
+              <div style="font-size:0.86rem; font-weight:700; color:var(--color-accent); margin-bottom:4px;">NAVER MAP &amp; KAKAO MAP · 바로 길찾기</div>
+              <div style="font-size:1.15rem; font-weight:700; color:var(--color-primary);">경기도 평택시 비전 5로 31, 303호 (비전동 1098-1 · 희성프라자 3층)</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8F%89%ED%83%9D%EC%8B%9C%20%EB%B9%84%EC%A0%845%EB%A1%9C%2031" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="min-height:46px; padding:10px 20px; background-color:#03C75A; color:#FFFFFF; box-shadow:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                네이버 지도 길찾기
+              </a>
+              <a href="https://map.kakao.com/link/to/%ED%95%A8%EA%BB%98%EA%B1%B7%EB%8A%94%EA%B5%90%ED%9A%8C(%ED%9D%AC%EC%84%B1%ED%94%84%EB%9D%BC%EC%9E%90%20303%ED%98%B8),37.001964,127.115090" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="min-height:46px; padding:10px 20px; background-color:#FEE500; color:#191919; border-color:#E5CE00;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                카카오맵 길찾기
+              </a>
+              <a href="https://map.kakao.com/link/map/%ED%95%A8%EA%BB%98%EA%B1%B7%EB%8A%94%EA%B5%90%ED%9A%8C(%EB%B9%84%EC%A0%845%EB%A1%9C%2031%20303%ED%98%B8),37.001964,127.115090" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="min-height:46px; padding:10px 18px;">
+                카카오맵 위치 보기
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-grid">
+          <!-- 좌측: 주소 및 교통편 상세 안내 -->
+          <div class="location-card">
+            <div>
+              <h3 class="card-heading">교통편 및 방문 상세 안내</h3>
+              <p style="color:var(--color-text-muted); font-size:0.96rem;">
+                내비게이션이나 지도 앱에 아래 주소를 입력하시면 편리하게 오실 수 있습니다.
+              </p>
+
+              <div class="address-box" style="display:grid; gap:12px;">
+                <div style="padding-bottom:12px; border-bottom:1px solid var(--color-border);">
+                  <div style="font-size:0.82rem; font-weight:700; color:var(--color-accent); margin-bottom:2px;">예배 처소 주소</div>
+                  <div class="address-main" id="churchAddressText">경기도 평택시 비전 5로 31, 303호</div>
+                  <div class="address-sub">지번주소: 경기도 평택시 비전동 1098-1 (희성프라자 3층 303호)</div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                  <div style="background:var(--color-surface); padding:12px 16px; border-radius:10px; border:1px solid var(--color-border);">
+                    <div style="font-size:0.8rem; color:var(--color-text-muted); font-weight:600;">담임목사</div>
+                    <div style="font-size:1.05rem; font-weight:700; color:var(--color-text);">고근재</div>
+                  </div>
+                  <div style="background:var(--color-surface); padding:12px 16px; border-radius:10px; border:1px solid var(--color-border);">
+                    <div style="font-size:0.8rem; color:var(--color-text-muted); font-weight:600;">교회전화</div>
+                    <div style="font-size:1.05rem; font-weight:700; color:var(--color-primary);"><a href="tel:031-8029-7979" style="color:var(--color-primary); text-decoration:underline;">031-8029-7979</a></div>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="direction-list">
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0; margin-top:3px;" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span><strong>주변 기준 건물(랜드마크):</strong> 평택 <strong>소사벌 중심상가</strong> 내, <strong>배다리생태공원 서문</strong> 및 <strong>CGV 평택소사점</strong> 인근 <strong>희성프라자 건물 3층 303호</strong>입니다.</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0; margin-top:3px;" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span><strong>자가용 · 내비게이션:</strong> 카카오내비·네이버지도·티맵에 <strong>'비전 5로 31'</strong> 또는 <strong>'희성프라자'</strong>를 검색하신 뒤 건물 주차장(또는 인근 공영주차장)에 주차하시고 엘리베이터로 <strong>3층 303호</strong>로 오시면 됩니다.</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0; margin-top:3px;" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span><strong>대중교통(시내버스):</strong> <strong>'배다리생태공원서문'</strong> 정류장 또는 <strong>'소사벌중심상가·CGV평택소사점'</strong> 정류장에서 내리시면 도보 2~3분 거리입니다.</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0; margin-top:3px;" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span><strong>예배 및 문의:</strong> 주일 낮 예배 <strong>오전 10시 50분</strong> · 소그룹 나눔 <strong>오후 1시</strong> (길 안내 문의: <a href="tel:031-8029-7979" style="color:var(--color-primary); font-weight:600;">031-8029-7979</a>)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="map-buttons">
+              <button type="button" class="btn btn-primary" id="copyAddressBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                내비게이션용 주소 복사하기
+              </button>
+            </div>
+          </div>
+
+          <!-- 우측: 기도제목 & 방문 문의 카드 작성 -->
+          <div class="prayer-card">
+            <div>
+              <h3 class="card-heading">기도 제목 &amp; 방문 인사 남기기</h3>
+              <p style="color:var(--color-text-muted); font-size:0.96rem; margin-bottom:20px;">
+                함께 기도해 드릴 제목이나 방문 문의가 있으시면 아래에 적어 주세요.
+                글을 복사해 담임목사님께 문자나 메신저로 바로 전달하실 수 있습니다.
+              </p>
+
+              <form id="prayerForm" onsubmit="return false;">
+                <div class="form-group">
+                  <label for="visitorName" class="form-label">성함 (또는 호칭)</label>
+                  <input type="text" id="visitorName" class="form-input" placeholder="예: 김은혜 성도 / 평택 비전동 이웃" />
+                </div>
+
+                <div class="form-group">
+                  <label for="prayerContent" class="form-label">기도 제목 또는 문의 내용</label>
+                  <textarea id="prayerContent" class="form-textarea" placeholder="예: 이번 주일 예배에 처음 방문하고 싶습니다. / 가족의 건강과 평안을 위해 기도 부탁드립니다."></textarea>
+                </div>
+              </form>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button type="button" class="btn btn-primary" id="copyPrayerBtn" style="width:100%;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+                작성한 기도제목 · 문의 내용 복사하기
+              </button>
+              <a href="tel:031-8029-7979" class="btn btn-secondary" style="padding:10px 14px; min-height:44px; font-size:0.94rem; width:100%;">
+                교회 전화 걸기 (031-8029-7979)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 영역 (출처 명시 포함) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-meta">
+          <div class="footer-church-name">함께걷는교회 (Walking Together Church)</div>
+          <p><strong>담임목사:</strong> 고근재</p>
+          <p><strong>교회전화:</strong> <a href="tel:031-8029-7979" style="color:#FFFFFF; text-decoration:underline;">031-8029-7979</a></p>
+          <p><strong>예배시간:</strong> 주일 낮 예배 오전 10:50 · 주일 소그룹 나눔 오후 1:00 · 주중 예배(각자의 삶의 자리에서)</p>
+          <p><strong>주소:</strong> 경기도 평택시 비전 5로 31, 303호 (희성프라자 3층)</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 함께걷는교회. All rights reserved.</div>
+        <div>
+          출처: 디자인 시스템 및 UI/UX 가이드라인 참고 —
+          <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">
+            nextlevelbuilder/ui-ux-pro-max-skill (MIT License)
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 복사 알림 토스트 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 동행 성경 말씀 모음 (개역개정 정확한 장·절)
+    const verses = [
+      {
+        text: '"사람아 주께서 선한 것이 무엇임을 네게 보이셨나니 여호와께서 네게 구하시는 것은 오직 정의를 행하며 인자를 사랑하며 겸손하게 네 하나님과 함께 행하는 것이 아니냐"',
+        ref: '미가 6장 8절'
+      },
+      {
+        text: '"볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라"',
+        ref: '마태복음 28장 20절 하반절'
+      },
+      {
+        text: '"수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라"',
+        ref: '마태복음 11장 28절'
+      },
+      {
+        text: '"두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라"',
+        ref: '이사야 41장 10절'
+      },
+      {
+        text: '"그들이 서로 이야기하며 문의할 때에 예수께서 가까이 이르러 그들과 동행하시나"',
+        ref: '누가복음 24장 15절'
+      }
+    ];
+
+    let currentVerseIndex = 0;
+    const verseTextEl = document.getElementById('verseText');
+    const verseRefEl = document.getElementById('verseRef');
+    const nextVerseBtn = document.getElementById('nextVerseBtn');
+    const copyVerseBtn = document.getElementById('copyVerseBtn');
+    const copyAddressBtn = document.getElementById('copyAddressBtn');
+    const copyPrayerBtn = document.getElementById('copyPrayerBtn');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(successMsg);
+    }
+
+    nextVerseBtn.addEventListener('click', () => {
+      currentVerseIndex = (currentVerseIndex + 1) % verses.length;
+      verseTextEl.textContent = verses[currentVerseIndex].text;
+      verseRefEl.textContent = verses[currentVerseIndex].ref;
+    });
+
+    copyVerseBtn.addEventListener('click', () => {
+      const fullVerse = `${verses[currentVerseIndex].text} - ${verses[currentVerseIndex].ref} (함께걷는교회)`;
+      copyTextToClipboard(fullVerse, '오늘의 말씀이 복사되었습니다.');
+    });
+
+    copyAddressBtn.addEventListener('click', () => {
+      copyTextToClipboard('경기도 평택시 비전 5로 31, 303호', '교회 주소(경기도 평택시 비전 5로 31, 303호)가 복사되었습니다.');
+    });
+
+    copyPrayerBtn.addEventListener('click', () => {
+      const name = document.getElementById('visitorName').value.trim() || '방문자';
+      const content = document.getElementById('prayerContent').value.trim();
+      if (!content) {
+        showToast('기도 제목이나 문의 내용을 먼저 적어 주세요.');
+        document.getElementById('prayerContent').focus();
+        return;
+      }
+      const formatted = `[함께걷는교회 기도제목·방문문의]\n• 보내는 분: ${name}\n• 내용: ${content}`;
+      copyTextToClipboard(formatted, '기도제목·문의 내용이 복사되었습니다. 문자나 카카오톡에 붙여넣어 보내실 수 있습니다.');
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 주일스케치 사진 자동 연결 (1.jpg -> 1.png -> 1.jpeg -> 1.webp -> 1.svg 순서로 자동 탐색)
+    function handleSketchImgError(imgEl) {
+      const exts = ['png', 'jpeg', 'webp', 'JPG', 'PNG', 'svg'];
+      const base = imgEl.getAttribute('data-base');
+      const step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
+      if (step < exts.length) {
+        imgEl.setAttribute('data-step', String(step + 1));
+        imgEl.src = `${base}.${exts[step]}`;
+      } else {
+        imgEl.onerror = null;
+      }
+    }
+
+    // 내 컴퓨터·스마트폰 사진 즉시 미리보기
+    function previewLocalPhoto(event, targetImgId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgEl = document.getElementById(targetImgId);
+        if (imgEl) {
+          imgEl.onerror = null;
+          imgEl.src = e.target.result;
+          showToast('선택하신 사진을 화면에 미리보기로 적용했습니다.');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+  <script src="qt/home.js"></script>
+</body>
+</html>

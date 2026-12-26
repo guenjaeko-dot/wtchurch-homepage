@@ -1,0 +1,1 @@
+{"name":"wtchurch-homepage","private":true,"type":"module","scripts":{"qt":"node scripts/build-content.mjs && sh scripts/fonts.sh && node scripts/build-home.mjs","test":"node scripts/test.mjs"}}
