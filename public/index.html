@@ -927,14 +927,18 @@
     /* 올해의 표어 배너 */
     .motto { position: relative; overflow: hidden; background: linear-gradient(#FBE3BC, #FFF6E4 75%); color: #4A2A14; }
     .motto-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .motto .container { position: relative; min-height: 264px; display: flex; flex-direction: column; justify-content: center; padding-top: 36px; padding-bottom: 36px; }
+    .motto .container { position: relative; min-height: 344px; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; padding-bottom: 60px; }
     .motto-year { font-size: 1.1rem; font-weight: 600; color: #8A430C; margin: 0 0 8px; }
     .motto-text { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4.3vw, 3.3rem); line-height: 1.35; margin: 0; word-break: keep-all; }
     .motto-text span { display: inline-block; }
+    .motto-verse { font-size: 1.1rem; line-height: 1.7; margin: 14px 0 0; word-break: keep-all; }
+    .motto-verse span { display: block; }
+    .motto-verse b { display: block; font-weight: 600; font-size: 1rem; color: #8A430C; margin-top: 2px; }
     .motto-m { display: none; }
     @media (max-width: 760px) {
-      .motto .container { min-height: 330px; justify-content: flex-start; padding-top: 32px; }
+      .motto .container { min-height: 440px; justify-content: flex-start; padding-top: 32px; padding-bottom: 160px; }
       .motto-text { font-size: clamp(1.9rem, 9.4vw, 2.6rem); }
+      .motto-verse { font-size: 1rem; letter-spacing: -0.01em; }
       .motto-w { display: none; }
       .motto-m { display: block; }
     }
@@ -1043,7 +1047,7 @@
   <main id="main-content">
     <!-- 올해의 표어: 해마다 연도와 문구만 바꾸면 됩니다 -->
     <section class="motto" aria-label="2027년 교회 표어">
-        <svg class="motto-art motto-w" viewBox="0 0 1600 264" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <svg class="motto-art motto-w" viewBox="0 -80 1600 344" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
           <defs><linearGradient id="motto-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC4C6"/><stop offset="1" stop-color="#2A8996"/></linearGradient></defs>
           <circle cx="1400" cy="112" r="56" fill="#F3A64E"/>
           <path fill="#EDBE80" d="M520 264C780 220 1010 216 1180 178S1460 98 1600 118V264z"/>
@@ -1052,7 +1056,7 @@
           <path fill="url(#motto-r1)" d="M1318 157C1268 172 1392 180 1376 198C1358 218 1150 226 1090 264H1330C1350 238 1470 222 1458 196C1448 174 1290 174 1332 155.500z"/>
           <path transform="translate(1500 232) scale(0.36)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1530 240) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1040 250) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1425 252) scale(0.34)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/>
         </svg>
-        <svg class="motto-art motto-m" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <svg class="motto-art motto-m" viewBox="0 -110 390 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <defs><linearGradient id="motto-r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC4C6"/><stop offset="1" stop-color="#2A8996"/></linearGradient></defs>
           <circle cx="292" cy="212" r="34" fill="#F3A64E"/>
           <path fill="#EDBE80" d="M-200 236C-60 210 60 226 200 222S420 200 600 214V330H-200z"/>
@@ -1064,6 +1068,7 @@
       <div class="container">
         <p class="motto-year">2027년 교회 표어</p>
         <p class="motto-text"><span>기도로</span> <span>새 일을 경험하자</span></p>
+        <p class="motto-verse"><span>너는 내게 부르짖으라 내가 네게 응답하겠고</span> <span>네가 알지 못하는 크고 비밀한 일을 네게 보이리라</span> <b>예레미야 33:3</b></p>
       </div>
     </section>
 
