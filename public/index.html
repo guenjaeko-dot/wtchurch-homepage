@@ -14,6 +14,7 @@
   <!-- Google Fonts: Noto Serif KR & Noto Sans KR (OFL-1.1) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
@@ -925,22 +926,21 @@
     @media (min-width: 901px) and (max-width: 1180px) { .brand-sub { display: none; } }
 
     /* 올해의 표어 배너 */
-    .motto { position: relative; overflow: hidden; background: linear-gradient(#FBE3BC, #FFF6E4 75%); color: #4A2A14; }
-    .motto-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .motto .container { position: relative; min-height: 344px; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; padding-bottom: 60px; }
-    .motto-year { font-size: 1.1rem; font-weight: 600; color: #8A430C; margin: 0 0 8px; }
-    .motto-text { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4.3vw, 3.3rem); line-height: 1.35; margin: 0; word-break: keep-all; }
-    .motto-text span { display: inline-block; }
-    .motto-verse { font-size: 1.1rem; line-height: 1.7; margin: 14px 0 0; word-break: keep-all; }
-    .motto-verse span { display: block; }
-    .motto-verse b { display: block; font-weight: 600; font-size: 1rem; color: #8A430C; margin-top: 2px; }
-    .motto-m { display: none; }
+    .motto { position: relative; overflow: hidden; background: #10294a; color: #fff; }
+    .motto-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; display: block; }
+    .motto::after { content: ""; position: absolute; inset: 14px; border: 1px solid #D9BC7C; pointer-events: none; }
+    .motto .container { position: relative; min-height: clamp(400px, 40vw, 640px); display: flex; flex-direction: column; justify-content: center; padding-top: 44px; padding-bottom: 44px; text-shadow: 0 2px 10px rgba(6, 18, 36, .75); }
+    .motto-year { font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 700; color: #F6DDA3; margin: 0 0 10px; }
+    .motto-text { font-family: "East Sea Dokdo", var(--font-serif); font-weight: 400; font-size: clamp(5rem, 9.4vw, 8.6rem); line-height: .95; margin: 0; word-break: keep-all; }
+    .motto-text span { display: block; white-space: nowrap; }
+    .motto-text b { font-weight: 400; color: #F3CB78; }
+    .motto-verse { font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 600; margin: 18px 0 0; }
+    @media (min-width: 761px) and (max-width: 1240px) { .motto .container { padding-left: 52px; } }
     @media (max-width: 760px) {
-      .motto .container { min-height: 440px; justify-content: flex-start; padding-top: 32px; padding-bottom: 160px; }
-      .motto-text { font-size: clamp(1.9rem, 9.4vw, 2.6rem); }
-      .motto-verse { font-size: 1rem; letter-spacing: -0.01em; }
-      .motto-w { display: none; }
-      .motto-m { display: block; }
+      .motto-art img { object-position: 50% 100%; }
+      .motto .container { min-height: 560px; justify-content: flex-start; align-items: center; text-align: center; padding-top: 46px; }
+      .motto-text { font-size: clamp(4.4rem, 22vw, 6rem); }
+      .motto-verse { margin-top: 12px; }
     }
 
     /* 오늘의 큐티 */
@@ -1046,29 +1046,15 @@
 
   <main id="main-content">
     <!-- 올해의 표어: 해마다 연도와 문구만 바꾸면 됩니다 -->
-    <section class="motto" aria-label="2027년 교회 표어">
-        <svg class="motto-art motto-w" viewBox="0 -80 1600 344" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-          <defs><linearGradient id="motto-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC4C6"/><stop offset="1" stop-color="#2A8996"/></linearGradient></defs>
-          <circle cx="1400" cy="112" r="56" fill="#F3A64E"/>
-          <path fill="#EDBE80" d="M520 264C780 220 1010 216 1180 178S1460 98 1600 118V264z"/>
-          <path fill="#DE9F5B" d="M700 264C900 232 1080 226 1220 194S1480 140 1600 156V264z"/>
-          <path fill="#C98142" d="M860 264C1000 240 1110 236 1200 236S1460 206 1600 214V264z"/>
-          <path fill="url(#motto-r1)" d="M1318 157C1268 172 1392 180 1376 198C1358 218 1150 226 1090 264H1330C1350 238 1470 222 1458 196C1448 174 1290 174 1332 155.500z"/>
-          <path transform="translate(1500 232) scale(0.36)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1530 240) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1040 250) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(1425 252) scale(0.34)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/>
-        </svg>
-        <svg class="motto-art motto-m" viewBox="0 -110 390 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs><linearGradient id="motto-r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC4C6"/><stop offset="1" stop-color="#2A8996"/></linearGradient></defs>
-          <circle cx="292" cy="212" r="34" fill="#F3A64E"/>
-          <path fill="#EDBE80" d="M-200 236C-60 210 60 226 200 222S420 200 600 214V330H-200z"/>
-          <path fill="#DE9F5B" d="M-200 262C-40 238 100 256 240 246S460 238 600 248V330H-200z"/>
-          <path fill="#C98142" d="M-200 312C-60 276 60 280 160 296S460 280 600 288V330H-200z"/>
-          <path fill="url(#motto-r2)" d="M240 246C206 260 294 266 280 282C264 300 150 302 128 330H262C268 312 344 300 332 278C322 260 224 260 250 245z"/>
-          <path transform="translate(62 316) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(80 322) scale(0.24)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/><path transform="translate(318 318) scale(0.3)" fill="#4F7A3E" d="M0 0q-34-44-26-96q34 34 26 96q-4-70 26-116q26 60-10 116q20-52 62-66q-8 52-52 66z"/>
-        </svg>
+    <section class="motto" aria-label="2027년 함께걷는교회 표어">
+      <picture class="motto-art">
+        <source media="(max-width: 760px)" srcset="/motto-phone.webp" width="1080" height="1500" />
+        <img src="/motto-wide.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+      </picture>
       <div class="container">
-        <p class="motto-year">2027년 교회 표어</p>
-        <p class="motto-text"><span>기도로</span> <span>새 일을 경험하자</span></p>
-        <p class="motto-verse"><span>너는 내게 부르짖으라 내가 네게 응답하겠고</span> <span>네가 알지 못하는 크고 비밀한 일을 네게 보이리라</span> <b>예레미야 33:3</b></p>
+        <p class="motto-year">2027년 함께걷는교회 표어</p>
+        <p class="motto-text"><span><b>기도</b>로 <b>새 일</b>을</span> <span><b>경험</b>하자</span></p>
+        <p class="motto-verse">예레미야 33:3</p>
       </div>
     </section>
 
