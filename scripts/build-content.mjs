@@ -16,7 +16,8 @@ for(const f of fs.readdirSync(dir).filter(f=>/^q\d.*\.txt$/.test(f)).sort()){
 {let k;for(const l of fs.readFileSync(new URL('helper.txt',dir),'utf8').split('\n').filter(Boolean)){
   if(l[0]=='@'){k=l.slice(1);if(!qt[k])err.push('원고 없는 날짜의 도우미 '+k);else qt[k].w=[];continue}
   if(l[0]=='H')qt[k].g=l.slice(2).split('|');
-  else{const m=l.match(/^W (\d+) ([^|]+)\|(.+)$/);m?qt[k].w.push([+m[1],m[2],m[3]]):err.push('도우미 표기 '+l)}}}
+  // 본문이 두 장에 걸친 날은 W 4:3 처럼 장을 함께 적습니다
+  else{const m=l.match(/^W (?:(\d+):)?(\d+) ([^|]+)\|(.+)$/);m?qt[k].w.push([m[1]?`${m[1]}장 ${m[2]}`:+m[2],m[3],m[4]]):err.push('도우미 표기 '+l)}}}
 let c;for(const l of fs.readFileSync(new URL('family.txt',dir),'utf8').split('\n').filter(Boolean)){
   const p=l.replace(/^@/,'').split('|');if(l[0]=='@')c=fam[p[0]]={t:p[1],o:[]};else c.o.push([p[1],p[2]])}
 const days=new Set(plan.map(r=>r[0].slice(5)));
@@ -31,6 +32,8 @@ for(const[k,d]of Object.entries(qt)){
   for(const E of d.e){const seg=E[0];const m=seg.match(/^(?:(\d+):)?(\d+)(?:-(?:(\d+):)?(\d+))?$/);if(!m){err.push(k+' 절 표기 '+seg);continue}
     const sc=+(m[1]||ch),sv=+m[2];if(sc==ch?sv!=want:sv!=1)err.push(`${k} ${seg}: ${ch}:${want}부터여야 함`);
     E.push(sc,sv);ch=+(m[3]||sc);last=+(m[4]||m[2]);want=last+1}
+  const wn=(d.w||[]).map(w=>{const m=String(w[0]).match(/^(?:(\d+)장 )?(\d+)$/);return m[1]?m[1]*1e3+ +m[2]:+m[2]});
+  if(d.w?.some(w=>(typeof w[0]=='string')!=(r[2]!=r[4]))||wn.some((n,i)=>n<wn[i-1]))err.push(k+' 도우미 절 순서나 장 표기');
   if(ch!=r[4]||last!=r[5])err.push(`${k} 끝 절 ${ch}:${last} ≠ ${r[4]}:${r[5]}`);
 }
 if(err.length){console.error(err.join('\n'));process.exit(1)}
