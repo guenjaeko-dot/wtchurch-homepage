@@ -366,9 +366,11 @@ const QT_HOME={
 "12-31":["보라 내가 만물을 새롭게 하노라","요한계시록 21:1-7","","송구영신"]
 };
 // 교회 홈페이지 첫 화면의 '오늘의 큐티' 카드. #qt-today 안에 오늘 본문을 채웁니다.
+let qtDay='';
 const qtToday=()=>{
   const box=document.getElementById('qt-today'),n=new Date(),y=n.getFullYear();
   const k=y<2027?'01-01':y>2027?'12-31':String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  if(k+y==qtDay)return;qtDay=k+y;
   const r=QT_HOME[k];
   if(box&&r){
     const[m,d]=k.split('-').map(Number),w='일월화수목금토'[new Date(2027,m-1,d).getDay()],set=(s,t)=>{const e=box.querySelector(s);e.textContent=t;e.hidden=!t};
@@ -378,5 +380,6 @@ const qtToday=()=>{
   }
 };
 qtToday();
-// 밤새 열어 둔 화면도 다시 볼 때 그날 본문으로 바뀝니다.
+// 자정이 지나면 열어 둔 화면도 그날 본문으로 바뀝니다.
+setInterval(qtToday,5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)qtToday()});

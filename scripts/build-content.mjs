@@ -1,4 +1,4 @@
-// content/*.txt 원고와 plan.json 본문표를 public/qt/data.js 로 묶고, 빠진 항목을 검사합니다.
+// content/*.txt 원고와 plan.json 본문표를 public/qt/data.js(본문표)와 q1.js~q4.js(분기별 원고)로 묶고, 빠진 항목을 검사합니다.
 import fs from 'node:fs';
 const dir=new URL('../content/',import.meta.url),out=new URL('../public/qt/',import.meta.url);
 const plan=JSON.parse(fs.readFileSync(new URL('plan.json',dir)));
@@ -35,5 +35,6 @@ for(const[k,d]of Object.entries(qt)){
 }
 if(err.length){console.error(err.join('\n'));process.exit(1)}
 const js=o=>JSON.stringify(o);
-fs.writeFileSync(new URL('data.js',out),`window.PLAN=[\n${plan.map(js).join(',\n')}\n];\nwindow.QT={\n${Object.entries(qt).map(([k,v])=>js(k)+':'+js(v)).join(',\n')}\n};\nwindow.FAMILY=${js(fam)};\n`);
+fs.writeFileSync(new URL('data.js',out),`window.PLAN=[\n${plan.map(js).join(',\n')}\n];\nwindow.QT=window.QT||{};\nwindow.FAMILY=${js(fam)};\n`);
+for(const n of[1,2,3,4])fs.writeFileSync(new URL(`q${n}.js`,out),`Object.assign(window.QT=window.QT||{},{\n${Object.entries(qt).filter(([k])=>Math.ceil(k.slice(0,2)/3)==n).map(([k,v])=>js(k)+':'+js(v)).join(',\n')}\n});\n`);
 console.log(`본문 ${plan.length}일, 원고 ${Object.keys(qt).length}일`);

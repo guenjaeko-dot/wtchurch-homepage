@@ -3,6 +3,7 @@
 - `public/index.html` 홈페이지. `public/` 안의 파일만 홈페이지에 올라갑니다.
 - `public/주일스케치/` 주일스케치 사진(`1.jpg`, `2.jpg`)
 - `public/qt/` 매일 큐티 화면
+- `public/qt/q1.js`~`q4.js` 분기별 원고(`npm run qt`가 만듭니다). 화면은 여는 날의 분기만 불러옵니다.
 - `content/` 큐티 원고와 2027년 365일 본문표
 
 ## 큐티 원고 고치기

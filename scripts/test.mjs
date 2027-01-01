@@ -29,6 +29,10 @@ const t=document.getElementById('app').innerText,b=[...document.querySelectorAll
 // 공동번역 절 번호가 다른 곳, 본문 파일을 못 불러온 때, 예전 주소
 p=await D('2027-12-12');assert.match(await app(p),/5장 1절부터 4절까지/);
 p=await D('2027-01-01');await p.context().route('**/bible/gen.js',r=>r.abort());await p.evaluate(()=>{location.hash='d-0102-1'});await p.waitForSelector('[data-re]');await p.context().unroute('**/bible/gen.js');await p.click('[data-re]');await ready(p);
+// 해설은 오늘의 분기만 불러오고, 다른 분기는 그 날을 열 때, 못 불러오면 다시 불러오기
+let got=[];const hear=r=>{const m=r.url().match(/\/(q\d)\.js/);m&&!got.includes(m[1])&&got.push(m[1])};p=await open('2027-02-10T06:00:00+09:00');p.on('request',hear);await p.reload();await ready(p);assert.deepEqual(got,['q1']);
+await p.context().route('**/q2.js',r=>r.abort());await p.evaluate(()=>{location.hash='d-0510-0'});await p.waitForSelector('[data-re]');assert.match(await app(p),/큐티를 불러오지 못했습니다/);await shot(p,'qfail');await p.context().unroute('**/q2.js');await p.click('[data-re]');await ready(p);assert.match(await app(p),await p.evaluate(()=>!!QT['05-10'])?/본문 이해/:/해설을 준비하고 있습니다/);assert.match(await p.innerText('.dt b'),/2027.5.10/);
+got=[];await p.reload();await ready(p);assert.deepEqual(got,['q2']);assert.deepEqual(p.errs,[]);
 // 어두운 화면
 p=await open('2027-01-01T06:00:00+09:00',{colorScheme:'dark'});await ready(p);await shot(p,'dark');
 // 설치형 앱 흉내: 알림 예약이 60개, 첫 알림이 내일 아침인지

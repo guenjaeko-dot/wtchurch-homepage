@@ -25,7 +25,7 @@ const ALT={'창31:43':[31,43,32,1],'창32:1':[32,2,32,13],'창32:13':[32,14,32,3
 const rng=(d,ver)=>{const a=ver=='COGNEW'&&ALT[`${d.b}${d.c}:${d.v}`];return a?{...d,c:a[0],v:a[1],c2:a[2],v2:a[3],alt:1}:d};
 const full=(d,ver)=>!!window.BIBLE?.[ver]?.[BOOK[d.b][1]]?.[d.c2];
 // 그날 책의 본문 파일을 한 번만 불러옵니다.
-const got={},load=b=>got[b]=got[b]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=`bible/${b}.js`;s.onload=ok;s.onerror=()=>{delete got[b];s.remove();no()};document.head.append(s)});
+const got={},on={},load=b=>got[b]=got[b]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=b+'.js';s.onload=()=>{on[b]=1;ok()};s.onerror=()=>{delete got[b];s.remove();no()};document.head.append(s)});
 const text=(d,ver)=>{const B=BIBLE[ver][BOOK[d.b][1]],q=QT[d.k],two=d.c!=d.c2;let h='',n=0;for(let c=d.c;c<=d.c2;c++){const L=B[c],z=c==d.c2?d.v2:L.length;for(let v=c==d.c?d.v:1;v<=z;v++){
 if(q&&q.e[n]&&q.e[n][2]==c&&q.e[n][3]==v){h+=`<h3>${q.g[n]} <span>${seg0(q.e[n],d)}</span></h3>`;n++}
 if(L[v-1]===null)continue;let e=v;while(L[e]===null)e++;h+=`<p><b>${two&&v==1?c+':':''}${v}${e>v?'-'+e:''}</b><span>${esc(L[v-1])}</span></p>`}}return h};
@@ -53,7 +53,7 @@ app.innerHTML=art(d)+`<div class="p day">${back()}${first&&t<0?'<p class="mk c">
 <section id="s-m"><h2>묵상 쓰기</h2><p class="s">적은 글은 지금 쓰시는 기기에만 저장됩니다.</p>${area('v','마음에 머문 구절','한 절을 옮겨 적어 보세요')}${area('a','하나님은 어떤 분으로 나타나십니까?','여기에 적어 보세요')}${area('b',q?q.q:'하나님께서 내게 주시는 교훈은 무엇입니까?','여기에 적어 보세요')}${area('c',q?q.a:'이 말씀은 지금 내 삶의 어디를 비추고 있습니까?','여기에 적어 보세요')}</section>
 <section id="s-g"><div class="card"><h2>오늘의 기도</h2><p>${q?q.p:'하나님, 오늘 말씀을 주셔서 감사합니다. 들은 말씀을 마음에 품고 하루를 살게 하소서.'} 예수님의 이름으로 기도합니다. 아멘.</p></div>${area('p','나의 기도','오늘 하나님께 드리는 기도')}${f?`<div class="card"><h2>${f.t}</h2>${f.o.map((x,i)=>`<p><b>${i+1}. ${x[0]}</b><br>${x[1]}</p>`).join('')}</div>`:''}<button class="b" data-share="${d.k}">오늘 말씀 나누기</button></section>${nav}</div>`;
 const put=()=>{const e=$('vs');if(e&&e.closest('main').dataset.k==d.k)e.innerHTML=text(d,ver)};app.dataset.k=d.k;
-if(full(d,ver))put();else load(BOOK[d.b][1]).then(put,()=>{const e=$('vs');if(e&&app.dataset.k==d.k)e.innerHTML='<p>본문을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p><button class="b l" data-re>다시 불러오기</button>'})};
+if(full(d,ver))put();else load('bible/'+BOOK[d.b][1]).then(put,()=>{const e=$('vs');if(e&&app.dataset.k==d.k)e.innerHTML='<p>본문을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p><button class="b l" data-re>다시 불러오기</button>'})};
 
 const cal=()=>{const L=D.filter(d=>d.mo==mon),t=today(),T=D[t]?.k;
 app.innerHTML=`<div class="p top"><div class="mo"><button class="ic" id="pm" aria-label="지난달" ${mon==1?'disabled style="opacity:.3"':''}>${ic('l')}</button><h1>2027년 ${mon}월</h1><button class="ic" id="nm" aria-label="다음 달" ${mon==12?'disabled style="opacity:.3"':''}>${ic('r')}</button></div><div class="cal">${[...W].map(x=>`<span>${x}</span>`).join('')}${'<i></i>'.repeat(L[0].w)}${L.map(d=>`<button data-go="d-${d.k.replace('-','')}-0" class="${S.done[d.k]?'dn ':''}${d.k==T?'to ':''}${d.m||!d.w?'fe':''}" aria-label="${dn(d)} ${d.ref}${S.done[d.k]?' 마침':''}">${d.d}</button>`).join('')}</div><label for="q">본문과 절기 찾기</label><input type="search" id="q" value="${esc(q)}" placeholder="예: 로마서, 부활주일, 성탄"><ul class="list" id="rl" style="margin-top:10px"></ul></div>`;find()};
@@ -68,8 +68,11 @@ const alarm=async()=>{if(!Native.on)return;const[h,m]=S.time.split(':').map(Numb
 try{if(!await Native.schedule(L)&&S.alarm){S.alarm=false;save();toast('휴대전화 설정에서 알림을 허용해 주세요');if(location.hash=='#settings-view')set()}}catch{toast('알림을 설정하지 못했습니다. 다시 시도해 주세요')}};
 let at=null;const go=h=>{if(location.hash!='#'+h)location.hash=h;route()};
 const route=()=>{at=location.hash;const h=location.hash.slice(1),m=h.match(/^d-(\d\d)(\d\d)(?:-([0-4]))?$/),d=m&&D[IX[m[1]+'-'+m[2]]],v=d?'day':h=='calendar'?'calendar':h=='notes'?'notes':h=='settings-view'?h:'today';
-d?day(d):v=='calendar'?cal():v=='notes'?rec():v=='settings-view'?set():home();
-$('nav').innerHTML=[['today','오늘','sun'],['calendar','달력','cal'],['notes','기록','pen'],['settings-view','설정','set']].map(x=>`<button data-go="${x[0]}" ${v==x[0]||d&&d==cur()&&x[0]=='today'?'aria-current="page"':''}>${ic(x[2])}${x[1]}</button>`).join('');scrollTo(0,0);if(d&&+m[3])jump(['','w','x','m','g'][m[3]])};
+$('nav').innerHTML=[['today','오늘','sun'],['calendar','달력','cal'],['notes','기록','pen'],['settings-view','설정','set']].map(x=>`<button data-go="${x[0]}" ${v==x[0]||d&&d==cur()&&x[0]=='today'?'aria-current="page"':''}>${ic(x[2])}${x[1]}</button>`).join('');
+const show=()=>{d?day(d):v=='calendar'?cal():v=='notes'?rec():v=='settings-view'?set():home();scrollTo(0,0);if(d&&+m[3])jump(['','w','x','m','g'][m[3]])};
+// 해설은 분기마다 한 파일(q1.js~q4.js)이라 여는 날의 분기만 불러옵니다.
+const x=d||v=='today'&&cur(),f=x&&'q'+Math.ceil(x.mo/3),was=at;if(!f||on[f])return show();
+load(f).then(()=>{if(at==was)show()},()=>{if(at!=was)return;delete app.dataset.k;app.innerHTML='<div class="p top"><p>큐티를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p><button class="b l" data-re>다시 불러오기</button></div>'})};
 const jump=k=>$('s-'+k)?.scrollIntoView();
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const x=b.dataset;
 if(x.go){if(x.go=='calendar'){q='';mon=cur().mo}go(x.go)}
@@ -88,6 +91,10 @@ document.addEventListener('change',e=>{if(e.target.id=='tm'&&e.target.value){S.t
 addEventListener('hashchange',()=>{if(location.hash!=at)route()});
 Native.load().then(o=>{Object.assign(S,o||{});look();mon=cur().mo;route();if(S.alarm)alarm()});
 Native.onNotify(k=>k&&go(`d-${k.replace('-','')}-0`));
-// 밤새 열어 둔 화면은 새날 본문으로 넘어갑니다. 글을 쓰는 중이거나 일부러 연 다른 날은 그대로 둡니다.
-let seen=today();Native.onResume(()=>{if(today()==seen||document.activeElement?.tagName=='TEXTAREA')return;const id=i=>'d-'+D[Math.min(364,Math.max(0,i))].k.replace('-',''),old=id(seen);seen=today();if(location.hash.startsWith('#'+old))go(id(seen)+'-0');else if(!/^#d-/.test(location.hash))route()});
+// 자정이 지나면 열어 둔 화면도 새날로 바뀝니다. 2분 안에 만졌으면 기다리고, 묵상을 쓰던 중이면 손을 뗀 지 한 시간이 지나야 바꿉니다. 일부러 고른 다른 날은 그대로 둡니다.
+let seen=today(),touch=Date.now();for(const t of['pointerdown','touchmove','wheel','keydown','input'])addEventListener(t,()=>{touch=Date.now()},{passive:true});
+const turn=()=>{if(today()==seen||Date.now()-touch<(document.activeElement?.tagName=='TEXTAREA'?60:2)*6e4)return;const id=i=>'d-'+D[Math.min(364,Math.max(0,i))].k.replace('-',''),old=id(seen);seen=today();if(location.hash.startsWith('#'+old))go(id(seen)+'-0');else if(!/^#d-/.test(location.hash))route();else return;
+// 화면을 연 뒤에 올라온 해설이면 새로 받습니다
+load('q'+Math.ceil(cur().mo/3)).then(()=>{if(!QT[cur().k]&&navigator.onLine)location.reload()},()=>{})};
+Native.onResume(turn);setInterval(turn,5000);
 }
