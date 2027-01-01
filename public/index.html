@@ -8,8 +8,8 @@
   <meta property="og:title" content="함께걷는교회 | 주님과 함께, 이웃과 함께 걷는 교회" />
   <meta property="og:description" content="경기도 평택시 비전 5로 31, 303호 · 담임목사 고근재 · 처음 오시는 분도 편안한 따뜻한 예배 공동체" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://wtchurch.vercel.app/" />
-  <link rel="canonical" href="https://wtchurch.vercel.app/" />
+  <meta property="og:url" content="https://wtchurch-22ch.vercel.app/" />
+  <link rel="canonical" href="https://wtchurch-22ch.vercel.app/" />
 
   <!-- Google Fonts: Noto Serif KR & Noto Sans KR (OFL-1.1) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1038,7 +1038,7 @@
         <li><a href="#newcomer">처음 오시는 분</a></li>
         <li><a href="#worship">예배 안내</a></li>
         <li><a href="qt/">매일 큐티</a></li>
-        <li><a href="#sketch">주일스케치</a></li>
+        <li id="sketchMenu" hidden><a href="#sketch">주일스케치</a></li>
         <li><a href="#location" class="nav-cta">오시는 길 · 303호</a></li>
       </ul>
     </div>
@@ -1420,8 +1420,31 @@
       </div>
     </section>
 
+    <script>
+    // 사진이 실제로 있을 때만 사진 칸과 주일스케치 자리, 메뉴를 보여 줍니다.
+    function showSketch(imgEl) {
+      const card = imgEl.closest('article');
+      card.hidden = false;
+      card.style.display = 'flex';
+      document.getElementById('sketch').hidden = false;
+      document.getElementById('sketchMenu').hidden = false;
+    }
+
+    // 주일스케치 사진 자동 연결 (1.jpg -> 1.png -> 1.jpeg -> 1.webp -> 1.svg 순서로 자동 탐색)
+    function handleSketchImgError(imgEl) {
+      const exts = ['png', 'jpeg', 'webp', 'JPG', 'PNG', 'svg'];
+      const base = imgEl.getAttribute('data-base');
+      const step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
+      if (step < exts.length) {
+        imgEl.setAttribute('data-step', String(step + 1));
+        imgEl.src = `${base}.${exts[step]}`;
+      } else {
+        imgEl.onerror = null;
+      }
+    }
+    </script>
     <!-- 섹션 4-2: 주일스케치 (함께 걷는 풍경 사진첩) -->
-    <section class="section" id="sketch" style="border-bottom:1px solid var(--color-border);">
+    <section class="section" id="sketch" hidden style="border-bottom:1px solid var(--color-border);">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">SUNDAY SKETCH · 주일스케치</span>
@@ -1433,13 +1456,14 @@
 
         <div class="promise-grid" id="sketchGallery">
           <!-- 사진 1: 예배당 풍경 -->
-          <article class="value-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
+          <article class="value-card" hidden style="padding:0; overflow:hidden; flex-direction:column;">
             <div style="position:relative; width:100%; aspect-ratio:16/10; background:var(--color-bg-alt); overflow:hidden;">
               <img
                 id="sketchImg1"
                 src="주일스케치/1.jpg"
                 data-base="주일스케치/1"
                 data-step="0"
+                onload="showSketch(this)"
                 onerror="handleSketchImgError(this)"
                 alt="예배당 풍경"
                 style="width:100%; height:100%; object-fit:cover; display:block;"
@@ -1458,13 +1482,14 @@
           </article>
 
           <!-- 사진 2: 주일 예배와 친교 -->
-          <article class="value-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
+          <article class="value-card" hidden style="padding:0; overflow:hidden; flex-direction:column;">
             <div style="position:relative; width:100%; aspect-ratio:16/10; background:var(--color-bg-alt); overflow:hidden;">
               <img
                 id="sketchImg2"
                 src="주일스케치/2.jpg"
                 data-base="주일스케치/2"
                 data-step="0"
+                onload="showSketch(this)"
                 onerror="handleSketchImgError(this)"
                 alt="주일 예배와 친교"
                 style="width:100%; height:100%; object-fit:cover; display:block;"
@@ -1482,10 +1507,6 @@
             </div>
           </article>
         </div>
-
-        <p class="worship-note" style="margin-top:22px;">
-          * [주일스케치] 폴더에 1.jpg(예배당 풍경)와 2.jpg(주일 예배와 친교) 사진을 넣으시면 홈페이지에 자동으로 반영됩니다.
-        </p>
       </div>
     </section>
 
@@ -1777,19 +1798,6 @@
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
     });
-
-    // 주일스케치 사진 자동 연결 (1.jpg -> 1.png -> 1.jpeg -> 1.webp -> 1.svg 순서로 자동 탐색)
-    function handleSketchImgError(imgEl) {
-      const exts = ['png', 'jpeg', 'webp', 'JPG', 'PNG', 'svg'];
-      const base = imgEl.getAttribute('data-base');
-      const step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
-      if (step < exts.length) {
-        imgEl.setAttribute('data-step', String(step + 1));
-        imgEl.src = `${base}.${exts[step]}`;
-      } else {
-        imgEl.onerror = null;
-      }
-    }
 
     // 내 컴퓨터·스마트폰 사진 즉시 미리보기
     function previewLocalPhoto(event, targetImgId) {
