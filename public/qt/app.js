@@ -37,7 +37,7 @@ const back=()=>!Native.on&&/\/qt\/(index\.html)?$/.test(location.pathname)?`<a c
 const home=()=>day(cur(),1);
 const row=d=>`<li><button data-go="d-${d.k.replace('-','')}-0"><span class="s">${d.mo}/${d.d} ${W[d.w]}</span><span>${d.m?`<em>${d.m}</em>`:''}<b>${d.t}</b><span class="s">${d.ref}</span></span>${S.done[d.k]?ic('ok'):'<i></i>'}</button></li>`;
 
-const day=(d,first)=>{const q=QT[d.k],f=FAMILY[d.k],N=nt(d),t=today(),i=IX[d.k],P=D[i-1],X=D[i+1],id=d=>`d-${d.k.replace('-','')}-0`,ver=VER[S.ver]&&full(d,S.ver)?S.ver:'HAN',chs=[];for(let c=d.c;c<=d.c2;c++)chs.push(c);
+const day=(d,first)=>{const q=QT[d.k],add=t=>t?`<p>${t}</p>`:'',f=FAMILY[d.k],N=nt(d),t=today(),i=IX[d.k],P=D[i-1],X=D[i+1],id=d=>`d-${d.k.replace('-','')}-0`,ver=VER[S.ver]&&full(d,S.ver)?S.ver:'HAN',chs=[];for(let c=d.c;c<=d.c2;c++)chs.push(c);
 const alt=rng(d,'COGNEW'),nav=`<div class="dt">${P?`<button data-go="${id(P)}" aria-label="전날, ${dn(P)}">${ic('l')}${P.mo}.${P.d}</button>`:'<i></i>'}<b>2027.${d.mo}.${d.d} (${W[d.w]})</b>${X?`<button data-go="${id(X)}" aria-label="다음 날, ${dn(X)}">${X.mo}.${X.d}${ic('r')}</button>`:'<i></i>'}</div>`;
 const area=(k,l,ph)=>`<label for="n-${k}">${l}</label><textarea id="n-${k}" data-n="${k}" data-k="${d.k}" placeholder="${ph}">${esc(N[k])}</textarea>`;
 const out=v=>(v=='COGNEW'&&alt.alt?[alt.c,alt.c2].filter((c,i,a)=>a.indexOf(c)==i):chs).map((c,_,a)=>`<a data-link target="_blank" rel="noopener" href="${link(d,v,c)}">${VER[v]}${a.length>1?` ${c}장`:''}${ic('out')}</a>`).join('');
@@ -49,8 +49,8 @@ app.innerHTML=art(d)+`<div class="p day">${back()}${first&&t<0?'<p class="mk c">
 <div class="v" id="vs"><p class="s">본문을 불러오는 중입니다.</p></div>
 <div class="two"><button class="b${S.done[d.k]?'':' l'}" data-done="${d.k}" aria-pressed="${!!S.done[d.k]}">${ic('am')}${S.done[d.k]?'아멘했습니다':'아멘하기'}</button><button class="b l" data-jump="m">${ic('pen')}묵상 쓰기</button></div>
 <p class="cr">성경전서 ${VER[ver]}판, 대한성서공회</p></section>
-<section id="s-x">${q?`<div class="card"><h2>묵상 도우미</h2><ul>${q.w.map(w=>`<li><b>${w[1]}</b>(${w[0]}절) ${w[2]}</li>`).join('')}</ul></div><div class="card"><h2>말씀의 배경</h2><p>${q.b}</p></div><h2>본문 해설</h2><p class="key">${q.s}</p>${q.e.map((e,i)=>`<div class="sg"><h3>${q.g[i]} <span>${seg0(e,d)}</span></h3><p>${e[1]}</p></div>`).join('')}`:'<div class="card"><h2>해설을 준비하고 있습니다</h2><p>해설과 묵상 도우미는 분기마다 묶어 올립니다. 본문을 읽고 아래 질문으로 묵상을 이어 가실 수 있습니다.</p></div>'}</section>
-<section id="s-m"><h2>묵상 쓰기</h2><p class="s">적은 글은 지금 쓰시는 기기에만 저장됩니다.</p>${area('v','마음에 머문 구절','한 절을 옮겨 적어 보세요')}${area('a','하나님은 어떤 분으로 나타나십니까?','여기에 적어 보세요')}${area('b',q?q.q:'하나님께서 내게 주시는 교훈은 무엇입니까?','여기에 적어 보세요')}${area('c',q?q.a:'이 말씀은 지금 내 삶의 어디를 비추고 있습니까?','여기에 적어 보세요')}<div class="card"><h2>오늘의 적용</h2><p>${q?q.d:'오늘 할 수 있는 구체적인 일 한 가지를 정합니다.'}</p></div></section>
+<section id="s-x">${q?`<div class="card"><h2>묵상 도우미</h2><ul>${q.w.map(w=>`<li><b>${w[1]}</b>(${w[0]}절) ${w[2]}</li>`).join('')}</ul></div><h2>배경 설명</h2><p>${q.b}</p>${add(q.c)}<h2>본문 이해</h2><p class="key">${q.s}</p>${add(q.f)}${q.e.map((e,i)=>`<div class="sg"><h3>${q.g[i]} <span>${seg0(e,d)}</span></h3><p>${e[1]}</p></div>`).join('')}`:'<div class="card"><h2>해설을 준비하고 있습니다</h2><p>해설과 묵상 도우미는 분기마다 묶어 올립니다. 본문을 읽고 아래 질문으로 묵상을 이어 가실 수 있습니다.</p></div>'}<h2>적용</h2>${q?add(q.l):''}<p class="card">${q?q.d:'오늘 할 수 있는 구체적인 일 한 가지를 정합니다.'}</p></section>
+<section id="s-m"><h2>묵상 쓰기</h2><p class="s">적은 글은 지금 쓰시는 기기에만 저장됩니다.</p>${area('v','마음에 머문 구절','한 절을 옮겨 적어 보세요')}${area('a','하나님은 어떤 분으로 나타나십니까?','여기에 적어 보세요')}${area('b',q?q.q:'하나님께서 내게 주시는 교훈은 무엇입니까?','여기에 적어 보세요')}${area('c',q?q.a:'이 말씀은 지금 내 삶의 어디를 비추고 있습니까?','여기에 적어 보세요')}</section>
 <section id="s-g"><div class="card"><h2>오늘의 기도</h2><p>${q?q.p:'하나님, 오늘 말씀을 주셔서 감사합니다. 들은 말씀을 마음에 품고 하루를 살게 하소서.'} 예수님의 이름으로 기도합니다. 아멘.</p></div>${area('p','나의 기도','오늘 하나님께 드리는 기도')}${f?`<div class="card"><h2>${f.t}</h2>${f.o.map((x,i)=>`<p><b>${i+1}. ${x[0]}</b><br>${x[1]}</p>`).join('')}</div>`:''}<button class="b" data-share="${d.k}">오늘 말씀 나누기</button></section>${nav}</div>`;
 const put=()=>{const e=$('vs');if(e&&e.closest('main').dataset.k==d.k)e.innerHTML=text(d,ver)};app.dataset.k=d.k;
 if(full(d,ver))put();else load(BOOK[d.b][1]).then(put,()=>{const e=$('vs');if(e&&app.dataset.k==d.k)e.innerHTML='<p>본문을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p><button class="b l" data-re>다시 불러오기</button>'})};
@@ -88,5 +88,6 @@ document.addEventListener('change',e=>{if(e.target.id=='tm'&&e.target.value){S.t
 addEventListener('hashchange',()=>{if(location.hash!=at)route()});
 Native.load().then(o=>{Object.assign(S,o||{});look();mon=cur().mo;route();if(S.alarm)alarm()});
 Native.onNotify(k=>k&&go(`d-${k.replace('-','')}-0`));
-let seen=today();Native.onResume(()=>{if(today()!=seen){seen=today();if(!/^#d-/.test(location.hash))route()}});
+// 밤새 열어 둔 화면은 새날 본문으로 넘어갑니다. 글을 쓰는 중이거나 일부러 연 다른 날은 그대로 둡니다.
+let seen=today();Native.onResume(()=>{if(today()==seen||document.activeElement?.tagName=='TEXTAREA')return;const id=i=>'d-'+D[Math.min(364,Math.max(0,i))].k.replace('-',''),old=id(seen);seen=today();if(location.hash.startsWith('#'+old))go(id(seen)+'-0');else if(!/^#d-/.test(location.hash))route()});
 }

@@ -10,7 +10,7 @@ const D=t=>open(t+'T06:00:00+09:00'),app=p=>p.innerText('#app'),ready=p=>p.waitF
 let p=await D('2026-12-27');assert.match(await app(p),/1월 1일에 함께 시작/);
 // 첫날: 본문, 소제목, 도우미, 기도가 한 화면에 이어지는지
 p=await D('2027-01-01');await ready(p);assert.equal(await p.innerText('h1'),'시편 90:1-17');assert.equal(await p.locator('#vs p').count(),17);assert.equal(await p.locator('#vs h3').count(),3);
-assert.match(await app(p),/거처가 되셨나이다[\s\S]*묵상 도우미[\s\S]*말씀의 배경[\s\S]*본문 해설[\s\S]*묵상 쓰기[\s\S]*오늘의 기도/);await shot(p,'1day');
+assert.match(await app(p),/거처가 되셨나이다[\s\S]*묵상 도우미[\s\S]*배경 설명[\s\S]*본문 이해[\s\S]*적용[\s\S]*묵상 쓰기[\s\S]*오늘의 기도/);await shot(p,'1day');
 if(out)await p.screenshot({path:out+'/1full.png',fullPage:true});
 const L=await p.locator('.vs a').evaluateAll(a=>a.map(x=>x.href));assert.match(L[0],/version=GAE&book=psa&chap=90$/);assert.match(L[1],/version=COGNEW&book=psa&chap=90$/);
 await p.click('[data-fz="1"]');assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--k')),'1.15');await p.click('[data-fz="-1"]');

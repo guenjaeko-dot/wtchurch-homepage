@@ -8,7 +8,7 @@ for(const f of fs.readdirSync(dir).filter(f=>/^q\d.*\.txt$/.test(f)).sort()){
   for(const l of fs.readFileSync(new URL(f,dir),'utf8').split('\n').filter(Boolean)){
     if(l[0]=='@'){const[k,h]=l.slice(1).split('|');if(qt[k])err.push('겹친 날짜 '+k);d=qt[k]={h,e:[]};continue}
     const k=l[0].toLowerCase(),v=l.slice(2);
-    if(!'sbeqadp'.includes(k)||l[1]!=' ')err.push(f+': '+l.slice(0,30));
+    if(!'sbeqadpcfl'.includes(k)||l[1]!=' ')err.push(f+': '+l.slice(0,30));
     else if(k=='e'){const i=v.indexOf('|');d.e.push([v.slice(0,i),v.slice(i+1)])}else d[k]=v;
   }
 }
@@ -23,6 +23,8 @@ const days=new Set(plan.map(r=>r[0].slice(5)));
 for(const[k,d]of Object.entries(qt)){
   if(!days.has(k))err.push('없는 날짜 '+k);
   for(const x of ['h','s','b','q','a','d','p'])if(!d[x])err.push(`${k} ${x} 없음`);
+  // 배경 설명(C), 본문 이해(F), 적용(L) 글은 아직 없는 날도 있지만, 있으면 셋이 함께 있어야 합니다
+  const t=[d.c,d.f,d.l].filter(x=>x?.trim()).length;if(t&&t<3)err.push(k+' C, F, L 가운데 빠진 글이 있음');
   // 해설 단락이 그날 본문을 처음부터 끝까지 빠짐없이 덮는지 검사
   const r=plan.find(r=>r[0].slice(5)==k);let ch=r[2],want=r[3],last;
   if(d.g?.length!=d.e.length||!d.w?.length)err.push(k+' 소제목이나 도우미 수가 맞지 않음');
